@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baba Kirana Store | बाबा किराना स्टोर</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron:   #FF6B00;
+  --saffron2:  #FF8C2A;
+  --green:     #1A7A3C;
+  --green2:    #22A050;
+  --cream:     #FFF8EE;
+  --cream2:    #FFF1D6;
+  --brown:     #5C2D0A;
+  --gold:      #E8A000;
+  --gold2:     #FFD166;
+  --white:     #FFFFFF;
+  --text:      #1E1008;
+  --text2:     #5A3A1A;
+  --shadow:    rgba(90,40,0,0.15);
+  --r:         14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Hind',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--cream2);}
+::-webkit-scrollbar-thumb{background:var(--saffron);border-radius:3px;}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announce{background:var(--green);color:#fff;text-align:center;padding:9px 16px;font-size:13px;font-weight:500;letter-spacing:.4px;position:relative;z-index:100;}
+.announce span{color:var(--gold2);font-weight:700;}
+
+/* ── NAVBAR ── */
+nav{background:var(--white);position:sticky;top:0;z-index:999;box-shadow:0 2px 20px var(--shadow);padding:0 24px;}
+.nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--saffron),var(--gold));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 12px rgba(255,107,0,.3);}
+.logo-text{line-height:1.1;}
+.logo-text .hi{font-family:'Baloo 2',sans-serif;font-size:18px;font-weight:800;color:var(--saffron);}
+.logo-text .en{font-size:11px;color:var(--text2);font-weight:500;letter-spacing:.5px;}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-links a{padding:7px 14px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--text2);transition:.2s;}
+.nav-links a:hover{background:var(--cream2);color:var(--saffron);}
+.cart-btn{background:var(--saffron);color:#fff;border:none;padding:10px 20px;border-radius:10px;cursor:pointer;font-family:'Hind',sans-serif;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;transition:.2s;position:relative;}
+.cart-btn:hover{background:var(--saffron2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,107,0,.35);}
+.cart-count{background:#fff;color:var(--saffron);border-radius:50%;width:20px;height:20px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.hamburger span{width:24px;height:2.5px;background:var(--text2);border-radius:2px;transition:.3s;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#FFF3E0 0%,#FFF8EE 40%,#F0FAF4 100%);padding:70px 24px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,0,.08),transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(26,122,60,.07),transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;padding:6px 16px;border-radius:50px;font-size:12px;font-weight:600;margin-bottom:16px;letter-spacing:.5px;}
+.hero h1{font-family:'Baloo 2',sans-serif;font-size:52px;font-weight:800;line-height:1.1;color:var(--brown);margin-bottom:8px;}
+.hero h1 span{color:var(--saffron);}
+.hero-tagline{font-size:22px;font-weight:600;color:var(--green);margin-bottom:12px;font-family:'Baloo 2',sans-serif;}
+.hero-sub{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:28px;max-width:460px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--saffron);color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:.25s;box-shadow:0 6px 20px rgba(255,107,0,.3);}
+.btn-primary:hover{background:var(--saffron2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,107,0,.4);}
+.btn-secondary{background:var(--green);color:#fff;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:.25s;box-shadow:0 6px 20px rgba(26,122,60,.25);}
+.btn-secondary:hover{background:var(--green2);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:800;color:var(--saffron);}
+.stat-lbl{font-size:12px;color:var(--text2);font-weight:500;}
+.hero-visual{position:relative;}
+.hero-card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 20px 60px var(--shadow);position:relative;}
+.hero-card-title{font-family:'Baloo 2',sans-serif;font-size:18px;font-weight:700;color:var(--brown);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.product-grid-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.mini-product{background:var(--cream2);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:.25s;border:2px solid transparent;}
+.mini-product:hover{border-color:var(--saffron);background:#fff;transform:translateY(-2px);}
+.mini-product .emoji{font-size:28px;margin-bottom:6px;}
+.mini-product .name{font-size:11px;font-weight:600;color:var(--text2);}
+.mini-product .price{font-size:13px;font-weight:700;color:var(--saffron);}
+.offer-badge{position:absolute;top:-12px;right:20px;background:var(--green);color:#fff;padding:6px 16px;border-radius:50px;font-size:12px;font-weight:700;}
+
+/* ── OFFER STRIP ── */
+.offer-strip{background:linear-gradient(90deg,var(--saffron),var(--gold),var(--saffron));padding:18px 24px;text-align:center;color:#fff;}
+.offer-strip-inner{max-width:1200px;margin:auto;display:flex;gap:40px;justify-content:center;align-items:center;flex-wrap:wrap;}
+.offer-item{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;}
+.offer-item .icon{font-size:22px;}
+
+/* ── SECTION COMMON ── */
+section{padding:64px 24px;}
+.section-inner{max-width:1200px;margin:auto;}
+.section-header{text-align:center;margin-bottom:44px;}
+.section-header .tag{display:inline-block;background:var(--cream2);color:var(--saffron);font-size:12px;font-weight:700;padding:5px 14px;border-radius:50px;margin-bottom:10px;letter-spacing:.8px;text-transform:uppercase;}
+.section-header h2{font-family:'Baloo 2',sans-serif;font-size:36px;font-weight:800;color:var(--brown);line-height:1.2;}
+.section-header h2 span{color:var(--saffron);}
+.section-header p{font-size:15px;color:var(--text2);margin-top:8px;max-width:500px;margin-inline:auto;}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;}
+.cat-card{background:#fff;border-radius:var(--r);padding:20px 14px;text-align:center;cursor:pointer;transition:.25s;border:2px solid transparent;box-shadow:0 2px 12px var(--shadow);}
+.cat-card:hover,.cat-card.active{border-color:var(--saffron);transform:translateY(-4px);box-shadow:0 8px 24px rgba(255,107,0,.2);}
+.cat-card.active{background:linear-gradient(135deg,#FFF3E0,#fff);}
+.cat-icon{font-size:36px;margin-bottom:8px;}
+.cat-name-hi{font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;color:var(--brown);}
+.cat-name-en{font-size:11px;color:var(--text2);font-weight:500;}
+
+/* ── PRODUCTS ── */
+#products{background:var(--cream);}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;align-items:center;}
+.filter-bar input{flex:1;min-width:200px;padding:11px 16px;border:2px solid #e8ddd0;border-radius:10px;font-family:'Hind',sans-serif;font-size:14px;outline:none;transition:.2s;background:#fff;}
+.filter-bar input:focus{border-color:var(--saffron);}
+.filter-sort{padding:11px 14px;border:2px solid #e8ddd0;border-radius:10px;font-family:'Hind',sans-serif;font-size:14px;background:#fff;cursor:pointer;outline:none;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+.prod-card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px var(--shadow);transition:.25s;position:relative;border:2px solid transparent;}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(90,40,0,.15);border-color:var(--cream2);}
+.prod-img{background:var(--cream2);height:150px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;}
+.prod-badge{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;}
+.prod-badge.offer{background:var(--saffron);}
+.prod-body{padding:14px;}
+.prod-name-hi{font-family:'Baloo 2',sans-serif;font-size:16px;font-weight:700;color:var(--brown);}
+.prod-name-en{font-size:12px;color:var(--text2);margin-bottom:6px;}
+.prod-desc{font-size:12px;color:#888;margin-bottom:10px;line-height:1.5;}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;}
+.prod-price{display:flex;align-items:baseline;gap:6px;}
+.price-now{font-size:18px;font-weight:800;color:var(--saffron);font-family:'Baloo 2',sans-serif;}
+.price-mrp{font-size:12px;color:#aaa;text-decoration:line-through;}
+.price-off{font-size:11px;color:var(--green);font-weight:700;}
+.add-btn{background:var(--saffron);color:#fff;border:none;width:36px;height:36px;border-radius:10px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0;}
+.add-btn:hover{background:var(--saffron2);transform:scale(1.1);}
+.qty-ctrl{display:none;align-items:center;gap:6px;}
+.qty-ctrl.show{display:flex;}
+.qty-btn{background:var(--cream2);border:none;width:30px;height:30px;border-radius:8px;font-size:16px;cursor:pointer;font-weight:700;color:var(--brown);transition:.15s;}
+.qty-btn:hover{background:var(--saffron);color:#fff;}
+.qty-num{font-weight:700;font-size:15px;min-width:20px;text-align:center;color:var(--brown);}
+.no-results{text-align:center;padding:40px;color:var(--text2);grid-column:1/-1;}
+
+/* ── OFFERS ── */
+#offers{background:linear-gradient(135deg,#FFF8EE,#F0FAF4);}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.offer-card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 4px 20px var(--shadow);display:flex;align-items:stretch;}
+.offer-left{background:linear-gradient(135deg,var(--saffron),var(--gold));padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:90px;}
+.offer-pct{font-family:'Baloo 2',sans-serif;font-size:30px;font-weight:800;color:#fff;line-height:1;}
+.offer-off{font-size:12px;color:rgba(255,255,255,.85);font-weight:600;}
+.offer-right{padding:16px 18px;}
+.offer-title-hi{font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:700;color:var(--brown);}
+.offer-title-en{font-size:12px;color:var(--text2);margin-bottom:6px;}
+.offer-desc{font-size:13px;color:#777;line-height:1.5;}
+.offer-code{display:inline-block;background:var(--cream2);border:1.5px dashed var(--saffron);color:var(--saffron);font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px;margin-top:8px;letter-spacing:1px;}
+
+/* ── CART SIDEBAR ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1998;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(3px);}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{position:fixed;right:-420px;top:0;width:400px;max-width:95vw;height:100vh;background:#fff;z-index:1999;transition:.35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.15);}
+.cart-sidebar.open{right:0;}
+.cart-head{padding:20px 24px;border-bottom:2px solid var(--cream2);display:flex;align-items:center;justify-content:space-between;}
+.cart-head h3{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;color:var(--brown);}
+.cart-close{background:var(--cream2);border:none;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px;color:var(--text2);transition:.2s;}
+.cart-close:hover{background:var(--saffron);color:#fff;}
+.cart-items{flex:1;overflow-y:auto;padding:16px;}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--text2);}
+.cart-empty .empty-icon{font-size:60px;margin-bottom:12px;}
+.cart-empty p{font-size:15px;}
+.cart-item{display:flex;gap:12px;padding:12px;background:var(--cream);border-radius:12px;margin-bottom:10px;align-items:center;}
+.cart-item-emoji{font-size:32px;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-weight:700;font-size:14px;color:var(--brown);font-family:'Baloo 2',sans-serif;}
+.cart-item-price{font-size:13px;color:var(--saffron);font-weight:600;}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.cqbtn{background:#fff;border:1.5px solid #ddd;width:26px;height:26px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:700;color:var(--text2);transition:.15s;}
+.cqbtn:hover{border-color:var(--saffron);color:var(--saffron);}
+.cart-item-total{font-weight:800;color:var(--brown);font-size:15px;text-align:right;}
+.cart-foot{padding:16px 20px;border-top:2px solid var(--cream2);}
+.cart-summary{margin-bottom:14px;}
+.cart-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text2);margin-bottom:6px;}
+.cart-row.total{font-size:17px;font-weight:800;color:var(--brown);border-top:1.5px solid var(--cream2);padding-top:8px;margin-top:8px;}
+.cart-row.free{color:var(--green);font-weight:600;}
+.whatsapp-order{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-family:'Hind',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s;margin-bottom:8px;}
+.whatsapp-order:hover{background:#20BA5A;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.35);}
+.clear-cart-btn{background:none;border:1.5px solid #ddd;width:100%;padding:10px;border-radius:10px;font-family:'Hind',sans-serif;font-size:13px;color:#999;cursor:pointer;transition:.2s;}
+.clear-cart-btn:hover{border-color:#ff4444;color:#ff4444;}
+
+/* ── INFO SECTION ── */
+#info{background:var(--white);}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;}
+.info-card{background:var(--cream);border-radius:var(--r);padding:24px;display:flex;gap:16px;align-items:flex-start;transition:.2s;}
+.info-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow);}
+.info-icon{font-size:32px;flex-shrink:0;}
+.info-title{font-family:'Baloo 2',sans-serif;font-size:16px;font-weight:700;color:var(--brown);margin-bottom:4px;}
+.info-text{font-size:13px;color:var(--text2);line-height:1.6;}
+
+/* ── MAP ── */
+#map-section{background:var(--cream2);padding:48px 24px;}
+.map-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.map-frame{border-radius:var(--r);overflow:hidden;height:300px;box-shadow:0 8px 32px var(--shadow);}
+.map-frame iframe{width:100%;height:100%;border:none;}
+.map-details h3{font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;color:var(--brown);margin-bottom:16px;}
+.map-detail-row{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;}
+.mdr-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.mdr-text{font-size:14px;color:var(--text2);line-height:1.6;}
+.mdr-text strong{color:var(--brown);display:block;font-size:15px;}
+
+/* ── GALLERY ── */
+#gallery{background:var(--cream);}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+.gallery-item{border-radius:var(--r);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:50px;cursor:pointer;transition:.25s;box-shadow:0 2px 10px var(--shadow);}
+.gallery-item:hover{transform:scale(1.05);box-shadow:0 8px 24px var(--shadow);}
+
+/* ── FOOTER ── */
+footer{background:var(--brown);color:rgba(255,255,255,.9);padding:48px 24px 24px;}
+.footer-inner{max-width:1200px;margin:auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:32px;}
+.footer-brand .logo-text .hi{color:var(--gold2);font-size:22px;}
+.footer-brand .logo-text .en{color:rgba(255,255,255,.6);}
+.footer-about{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;margin-top:10px;max-width:260px;}
+.footer-col h4{font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:700;color:var(--gold2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.8px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:7px;}
+.footer-col ul li a{color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;transition:.2s;}
+.footer-col ul li a:hover{color:var(--gold2);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:12px;}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.4);}
+.wa-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 6px 24px rgba(37,211,102,.5);text-decoration:none;z-index:990;transition:.25s;animation:pulse 2.5s infinite;}
+.wa-float:hover{transform:scale(1.1);}
+@keyframes pulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.5);}50%{box-shadow:0 6px 36px rgba(37,211,102,.8);}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:10px 22px;border-radius:50px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:9999;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:36px;}
+  .hero h1{font-size:38px;}
+  .hero-visual{order:-1;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .map-inner{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links{display:none;position:absolute;top:68px;left:0;width:100%;background:#fff;flex-direction:column;padding:12px;box-shadow:0 8px 24px var(--shadow);border-top:1px solid var(--cream2);}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .hero h1{font-size:30px;}
+  .hero-tagline{font-size:18px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .section-header h2{font-size:26px;}
+  .cart-sidebar{width:100%;right:-100%;}
+}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeInUp .5s ease both;}
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce">
+  🎉 <span>FREE DELIVERY</span> on orders above ₹500 &nbsp;|&nbsp; 
+  📞 Order on WhatsApp: <span>9631591702</span> &nbsp;|&nbsp;
+  🕐 Open: <span>7 AM – 10 PM Daily</span>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text">
+        <div class="hi">बाबा किराना स्टोर</div>
+        <div class="en">BABA KIRANA STORE</div>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#offers">Offers</a>
+      <a href="#info">Info</a>
+      <a href="#map-section">Location</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <div class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="fade-in">
+      <div class="hero-badge">🌾 सारण जिले का भरोसेमंद स्टोर</div>
+      <h1>बाबा किराना<br><span>स्टोर</span></h1>
+      <div class="hero-tagline">"ताज़ा सामान, सच्ची कीमत, आपका अपना स्टोर"</div>
+      <p class="hero-sub">
+        <strong>Fresh goods, honest prices, your neighbourhood store.</strong><br>
+        दौदपुर, सारण में आपके परिवार की हर ज़रूरत के लिए — अनाज, दाल, मसाले, तेल, बिस्किट और भी बहुत कुछ।
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">🛒 अभी ऑर्डर करें</a>
+        <a href="https://wa.me/919631591702?text=नमस्ते! मुझे ऑर्डर देना है।" target="_blank" class="btn-secondary">💬 WhatsApp करें</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-lbl">Products</div></div>
+        <div class="stat"><div class="stat-num">10%</div><div class="stat-lbl">Off on MRP</div></div>
+        <div class="stat"><div class="stat-num">₹500</div><div class="stat-lbl">Free Delivery</div></div>
+        <div class="stat"><div class="stat-num">15hrs</div><div class="stat-lbl">Open Daily</div></div>
+      </div>
+    </div>
+    <div class="hero-visual fade-in" style="animation-delay:.2s">
+      <div class="hero-card">
+        <div class="offer-badge">10% OFF सभी पर</div>
+        <div class="hero-card-title">🛒 जल्दी ऑर्डर करें</div>
+        <div class="product-grid-mini" id="heroMiniGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offer Strip -->
+<div class="offer-strip">
+  <div class="offer-strip-inner">
+    <div class="offer-item"><span class="icon">🚚</span> ₹500 से ऊपर FREE डिलीवरी</div>
+    <div class="offer-item"><span class="icon">💯</span> MRP पर 10% की छूट</div>
+    <div class="offer-item"><span class="icon">📱</span> WhatsApp पर ऑर्डर करें</div>
+    <div class="offer-item"><span class="icon">⏰</span> सुबह 7 बजे से रात 10 बजे तक खुला</div>
+  </div>
+</div>
+
+<!-- Categories -->
+<section id="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="tag">श्रेणियाँ · Categories</div>
+      <h2>क्या <span>चाहिए आपको?</span></h2>
+      <p>Click any category to browse products</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="tag">हमारे उत्पाद · Our Products</div>
+      <h2>ताज़ा और <span>सस्ता सामान</span></h2>
+      <p>MRP पर 10% की छूट — हर दिन, हर सामान पर</p>
+    </div>
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Search products... (खोजें)" oninput="filterProducts()">
+      <select class="filter-sort" id="sortSelect" onchange="filterProducts()">
+        <option value="default">Sort by / क्रम</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- Offers -->
+<section id="offers">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="tag">ऑफर · Special Offers</div>
+      <h2>आज के <span>खास ऑफर</span></h2>
+      <p>Today's best deals — सीमित समय के लिए</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-left"><div class="offer-pct">10%</div><div class="offer-off">OFF</div></div>
+        <div class="offer-right">
+          <div class="offer-title-hi">सभी सामान पर 10% छूट</div>
+          <div class="offer-title-en">10% Off on All Products</div>
+          <div class="offer-desc">MRP पर सभी उत्पादों पर 10% की छूट। कोई न्यूनतम ऑर्डर नहीं।</div>
+          <span class="offer-code">BABA10</span>
+        </div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-left" style="background:linear-gradient(135deg,var(--green),var(--green2))"><div class="offer-pct">FREE</div><div class="offer-off">DELIVERY</div></div>
+        <div class="offer-right">
+          <div class="offer-title-hi">₹500 पर मुफ्त डिलीवरी</div>
+          <div class="offer-title-en">Free Delivery above ₹500</div>
+          <div class="offer-desc">₹500 या उससे अधिक के ऑर्डर पर घर तक मुफ्त डिलीवरी। दौदपुर क्षेत्र में उपलब्ध।</div>
+          <span class="offer-code" style="border-color:var(--green);color:var(--green)">FREEDEL</span>
+        </div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-left" style="background:linear-gradient(135deg,#7C3AED,#A855F7)"><div class="offer-pct">₹50</div><div class="offer-off">OFF</div></div>
+        <div class="offer-right">
+          <div class="offer-title-hi">पहले ऑर्डर पर ₹50 छूट</div>
+          <div class="offer-title-en">₹50 Off on First Order</div>
+          <div class="offer-desc">नए ग्राहकों के लिए पहले ऑर्डर पर ₹50 की विशेष छूट। ₹300 से अधिक के ऑर्डर पर।</div>
+          <span class="offer-code" style="border-color:#7C3AED;color:#7C3AED">NEWBABA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Info Cards -->
+<section id="info">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="tag">जानकारी · Information</div>
+      <h2>हम <span>कैसे मदद</span> करें?</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-title">Opening Hours / समय</div>
+          <div class="info-text">सोमवार–रविवार<br><strong>सुबह 7:00 – रात 10:00</strong><br>Monday–Sunday: 7 AM – 10 PM</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🚚</div>
+        <div>
+          <div class="info-title">Home Delivery / घर डिलीवरी</div>
+          <div class="info-text">₹500 से ऊपर के ऑर्डर पर<br><strong>मुफ्त घर डिलीवरी</strong><br>Free delivery above ₹500</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📱</div>
+        <div>
+          <div class="info-title">WhatsApp Order / व्हाट्सएप</div>
+          <div class="info-text">WhatsApp पर ऑर्डर दें<br><strong>+91 9631591702</strong><br>Quick delivery assured</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💳</div>
+        <div>
+          <div class="info-title">Payment / भुगतान</div>
+          <div class="info-text">Cash, UPI, PhonePe,<br><strong>Google Pay, Paytm</strong><br>सभी तरीके स्वीकृत हैं</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<div id="map-section">
+  <div class="map-inner section-inner" style="max-width:1200px;margin:auto;">
+    <div class="map-details">
+      <h3>📍 हमारा पता<br><small style="font-size:16px;color:var(--text2)">Find Us Here</small></h3>
+      <div class="map-detail-row">
+        <div class="mdr-icon">🏪</div>
+        <div class="mdr-text">
+          <strong>बाबा किराना स्टोर</strong>
+          पश्चिम टोला बंगरा, पो॰ दौदपुर,<br>थाना दौदपुर, जिला सारण, बिहार – 841205
+        </div>
+      </div>
+      <div class="map-detail-row">
+        <div class="mdr-icon">📞</div>
+        <div class="mdr-text">
+          <strong>+91 9631591702</strong>
+          Call or WhatsApp for orders
+        </div>
+      </div>
+      <div class="map-detail-row">
+        <div class="mdr-icon">🕐</div>
+        <div class="mdr-text">
+          <strong>7:00 AM – 10:00 PM</strong>
+          सातों दिन खुला · Open 7 days a week
+        </div>
+      </div>
+      <a href="https://wa.me/919631591702?text=नमस्ते! मुझे स्टोर की लोकेशन चाहिए।" target="_blank" class="btn-primary" style="margin-top:16px;text-decoration:none;display:inline-flex;">
+        💬 WhatsApp पर पूछें
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://maps.google.com/maps?q=Daudpur,Saran,Bihar,841205&z=14&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="tag">गैलरी · Gallery</div>
+      <h2>हमारे <span>उत्पाद</span></h2>
+      <p>Quality products at your doorstep</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">🛒</div>
+          <div class="logo-text">
+            <div class="hi">बाबा किराना स्टोर</div>
+            <div class="en">BABA KIRANA STORE</div>
+          </div>
+        </div>
+        <p class="footer-about">दौदपुर, सारण का भरोसेमंद किराना स्टोर। ताज़ा सामान, सच्ची कीमत। आपके परिवार की हर ज़रूरत हमारी जिम्मेदारी।</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#products">All Products</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#info">Store Info</a></li>
+          <li><a href="#map-section">Location</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919631591702">📞 9631591702</a></li>
+          <li><a href="https://wa.me/919631591702" target="_blank">💬 WhatsApp</a></li>
+          <li><a href="#map-section">📍 Daudpur, Saran</a></li>
+          <li><a href="#info">🕐 7AM – 10PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 बाबा किराना स्टोर, दौदपुर, सारण, बिहार</p>
+      <p>Made with ❤️ for our customers · ग्राहक हमारे भगवान हैं</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919631591702?text=नमस्ते! मुझे ऑर्डर देना है।" target="_blank" class="wa-float" title="WhatsApp Order">💬</a>
+
+<!-- Cart Overlay + Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>🛒 आपकी टोकरी</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsContainer"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-summary">
+      <div class="cart-row"><span>Subtotal / कुल</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cart-row"><span>Discount (10%)</span><span id="cartDiscount" style="color:var(--green)">-₹0</span></div>
+      <div class="cart-row free" id="deliveryRow"><span>🚚 Delivery</span><span id="deliveryAmt">₹30</span></div>
+      <div class="cart-row total"><span>Total / कुल मिलाकर</span><span id="cartTotal">₹0</span></div>
+    </div>
+    <button class="whatsapp-order" onclick="orderOnWhatsApp()">
+      💬 WhatsApp पर ऑर्डर करें
+    </button>
+    <button class="clear-cart-btn" onclick="clearCart()">🗑️ टोकरी खाली करें</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const CATEGORIES = [
+  { id:"grain",  icon:"🌾", hi:"अनाज",       en:"Grains & Pulses" },
+  { id:"oil",    icon:"🫙", hi:"तेल & घी",    en:"Oil & Ghee" },
+  { id:"spice",  icon:"🌶️", hi:"मसाले",      en:"Spices" },
+  { id:"snack",  icon:"🍪", hi:"बिस्किट/नाश्ता",en:"Biscuits & Snacks" },
+  { id:"dairy",  icon:"🥛", hi:"डेयरी",       en:"Dairy & Beverages" },
+  { id:"soap",   icon:"🧴", hi:"साबुन/केयर",  en:"Soap & Personal Care" },
+  { id:"tea",    icon:"☕", hi:"चाय/कॉफी",    en:"Tea & Coffee" },
+  { id:"other",  icon:"📦", hi:"अन्य",        en:"Other Items" },
+];
+
+const PRODUCTS = [
+  // Grains - Real food photos via Unsplash
+  { id:1,  cat:"grain", emoji:"🌾", img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&q=80", hi:"गेहूं का आटा",    en:"Wheat Flour (Atta)",    mrp:55,  unit:"5kg",  desc:"ताज़ा पिसा हुआ आटा" },
+  { id:2,  cat:"grain", emoji:"🫘", img:"https://images.unsplash.com/photo-1612257416648-5556c68b0ef8?w=300&q=80", hi:"अरहर दाल",         en:"Arhar Dal",             mrp:180, unit:"1kg",  desc:"साफ और अच्छी क्वालिटी" },
+  { id:3,  cat:"grain", emoji:"🫘", img:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=300&q=80", hi:"चना दाल",          en:"Chana Dal",             mrp:90,  unit:"1kg",  desc:"मोटी और साफ चना दाल" },
+  { id:4,  cat:"grain", emoji:"🍚", img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80", hi:"बासमती चावल",      en:"Basmati Rice",          mrp:120, unit:"1kg",  desc:"लंबे दाने, सुगंधित" },
+  { id:5,  cat:"grain", emoji:"🍚", img:"https://images.unsplash.com/photo-1536304993881-ff86e0c9b1ec?w=300&q=80", hi:"सामान्य चावल",     en:"Regular Rice",          mrp:45,  unit:"1kg",  desc:"रोज़ाना खाने के लिए" },
+  { id:6,  cat:"grain", emoji:"🫘", img:"https://images.unsplash.com/photo-1585670083949-6a5bbc2ca1d0?w=300&q=80", hi:"मूंग दाल",         en:"Moong Dal",             mrp:110, unit:"1kg",  desc:"साफ और पौष्टिक" },
+  { id:7,  cat:"grain", emoji:"🫘", img:"https://images.unsplash.com/photo-1626200515865-03406c21cb2d?w=300&q=80", hi:"मसूर दाल",         en:"Masoor Dal",            mrp:85,  unit:"1kg",  desc:"लाल मसूर दाल" },
+  { id:8,  cat:"grain", emoji:"🌽", img:"https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300&q=80",   hi:"मक्का आटा",        en:"Maize Flour",           mrp:40,  unit:"1kg",  desc:"ताज़ा मक्का का आटा" },
+  // Oil & Ghee
+  { id:9,  cat:"oil",   emoji:"🫙", img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80", hi:"सरसों तेल",        en:"Mustard Oil",           mrp:180, unit:"1ltr", desc:"शुद्ध कच्ची घानी" },
+  { id:10, cat:"oil",   emoji:"🫙", img:"https://images.unsplash.com/photo-1550099438-1b34c7b2aa7d?w=300&q=80",   hi:"रिफाइंड तेल",      en:"Refined Oil",           mrp:160, unit:"1ltr", desc:"हल्का और स्वास्थ्यकर" },
+  { id:11, cat:"oil",   emoji:"🧈", img:"https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=300&q=80", hi:"देसी घी",           en:"Pure Desi Ghee",        mrp:550, unit:"500g", desc:"शुद्ध गाय का घी" },
+  { id:12, cat:"oil",   emoji:"🫙", img:"https://images.unsplash.com/photo-1555181987-7c1d31f7f4e0?w=300&q=80",   hi:"नारियल तेल",       en:"Coconut Oil",           mrp:210, unit:"500ml",desc:"खाना और बालों के लिए" },
+  // Spices
+  { id:13, cat:"spice", emoji:"🌶️", img:"https://images.unsplash.com/photo-1626200515865-03406c21cb2d?w=300&q=80", hi:"लाल मिर्च पाउडर", en:"Red Chilli Powder",     mrp:60,  unit:"200g", desc:"तीखा और सुर्ख लाल" },
+  { id:14, cat:"spice", emoji:"💛", img:"https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=300&q=80", hi:"हल्दी पाउडर",      en:"Turmeric Powder",       mrp:50,  unit:"200g", desc:"शुद्ध और चमकीला" },
+  { id:15, cat:"spice", emoji:"🟤", img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=300&q=80", hi:"धनिया पाउडर",      en:"Coriander Powder",      mrp:45,  unit:"200g", desc:"खुशबूदार धनिया" },
+  { id:16, cat:"spice", emoji:"🧂", img:"https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=300&q=80", hi:"नमक",               en:"Salt (Iodised)",        mrp:20,  unit:"1kg",  desc:"आयोडीन युक्त नमक" },
+  { id:17, cat:"spice", emoji:"🟤", img:"https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=300&q=80", hi:"गरम मसाला",         en:"Garam Masala",          mrp:80,  unit:"100g", desc:"सभी मसालों का मिश्रण" },
+  { id:18, cat:"spice", emoji:"🌿", img:"https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=300&q=80", hi:"जीरा",              en:"Cumin Seeds",           mrp:70,  unit:"100g", desc:"साफ और सुगंधित" },
+  // Snacks & Biscuits
+  { id:19, cat:"snack", emoji:"🍪", img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300&q=80",   hi:"पारले-जी बिस्किट", en:"Parle-G Biscuit",       mrp:10,  unit:"pkt",  desc:"सबका पसंदीदा बिस्किट" },
+  { id:20, cat:"snack", emoji:"🍪", img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=300&q=80", hi:"मैरी गोल्ड",        en:"Marie Gold Biscuit",    mrp:30,  unit:"pkt",  desc:"हल्का और कुरकुरा" },
+  { id:21, cat:"snack", emoji:"🥜", img:"https://images.unsplash.com/photo-1567892737950-30c4db35e0e2?w=300&q=80", hi:"भुजिया नमकीन",     en:"Bhujia Namkeen",        mrp:40,  unit:"200g", desc:"चटपटी और कुरकुरी" },
+  { id:22, cat:"snack", emoji:"🍫", img:"https://images.unsplash.com/photo-1511381939415-e44cd8e91de8?w=300&q=80", hi:"चॉकलेट",            en:"Dairy Milk Chocolate",  mrp:20,  unit:"pkt",  desc:"मीठी और स्वादिष्ट" },
+  { id:23, cat:"snack", emoji:"🌶️", img:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&q=80", hi:"चिप्स",             en:"Potato Chips",          mrp:20,  unit:"pkt",  desc:"तीखे और कुरकुरे" },
+  // Dairy & Beverages
+  { id:24, cat:"dairy", emoji:"🥛", img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80",   hi:"पाउडर दूध",        en:"Milk Powder",           mrp:280, unit:"500g", desc:"अमूल डेयरी पाउडर" },
+  { id:25, cat:"dairy", emoji:"🧃", img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=300&q=80", hi:"फलों का जूस",      en:"Fruit Juice (Packet)",  mrp:25,  unit:"200ml",desc:"ताज़े फलों का स्वाद" },
+  { id:26, cat:"dairy", emoji:"💧", img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300&q=80",   hi:"पानी की बोतल",     en:"Mineral Water",         mrp:20,  unit:"1ltr", desc:"शुद्ध पेयजल" },
+  // Soap & Care
+  { id:27, cat:"soap",  emoji:"🧴", img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&q=80",   hi:"नहाने का साबुन",   en:"Bath Soap",             mrp:40,  unit:"75g",  desc:"लक्स/लाइफबॉय" },
+  { id:28, cat:"soap",  emoji:"🪥", img:"https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300&q=80", hi:"टूथपेस्ट",         en:"Toothpaste (Colgate)",  mrp:65,  unit:"100g", desc:"कोलगेट स्ट्रॉंग टीथ" },
+  { id:29, cat:"soap",  emoji:"🧴", img:"https://images.unsplash.com/photo-1526045431048-f857369baa09?w=300&q=80", hi:"हेयर ऑयल",         en:"Hair Oil",              mrp:60,  unit:"100ml",desc:"पैराशूट / बजाज" },
+  { id:30, cat:"soap",  emoji:"🫧", img:"https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=300&q=80", hi:"वॉशिंग पाउडर",    en:"Washing Powder",        mrp:85,  unit:"500g", desc:"कपड़ों के लिए" },
+  // Tea & Coffee
+  { id:31, cat:"tea",   emoji:"☕", img:"https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=300&q=80", hi:"चाय पत्ती",        en:"Tea Leaves",            mrp:160, unit:"250g", desc:"ब्रुक बॉन्ड/ताजमहल" },
+  { id:32, cat:"tea",   emoji:"☕", img:"https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=300&q=80",   hi:"इंस्टेंट कॉफी",   en:"Instant Coffee",        mrp:120, unit:"50g",  desc:"नेस्कैफे" },
+  { id:33, cat:"tea",   emoji:"🍯", img:"https://images.unsplash.com/photo-1559181567-c3190ca9be46?w=300&q=80",   hi:"चीनी",              en:"Sugar",                 mrp:45,  unit:"1kg",  desc:"सफेद दानेदार चीनी" },
+  // Other
+  { id:34, cat:"other", emoji:"🔥", img:"https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=300&q=80", hi:"माचिस",             en:"Match Box",             mrp:5,   unit:"box",  desc:"Ship/Aim माचिस" },
+  { id:35, cat:"other", emoji:"🕯️", img:"https://images.unsplash.com/photo-1603905996284-61f4e586e0f8?w=300&q=80", hi:"मोमबत्ती",          en:"Candle",                mrp:30,  unit:"pack", desc:"सफेद मोमबत्ती" },
+  { id:36, cat:"other", emoji:"🧴", img:"https://images.unsplash.com/photo-1526045431048-f857369baa09?w=300&q=80", hi:"शैम्पू सैशे",      en:"Shampoo Sachet",        mrp:5,   unit:"each", desc:"चिक/संसिल्क सैशे" },
+];
+
+const GALLERY_ITEMS = [
+  {img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&q=80", label:"आटा"},
+  {img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&q=80", label:"चावल"},
+  {img:"https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=300&q=80", label:"हल्दी"},
+  {img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=80", label:"तेल"},
+  {img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300&q=80",   label:"बिस्किट"},
+  {img:"https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=300&q=80", label:"चाय"},
+  {img:"https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=300&q=80", label:"घी"},
+  {img:"https://images.unsplash.com/photo-1612257416648-5556c68b0ef8?w=300&q=80", label:"दाल"},
+  {img:"https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=300&q=80", label:"मसाले"},
+  {img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300&q=80",   label:"दूध"},
+  {img:"https://images.unsplash.com/photo-1511381939415-e44cd8e91de8?w=300&q=80", label:"चॉकलेट"},
+  {img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&q=80",   label:"साबुन"},
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let cart = JSON.parse(localStorage.getItem('babaCart') || '[]');
+let activeCategory = 'all';
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories();
+  renderProducts();
+  renderHeroMini();
+  renderGallery();
+  updateCartUI();
+});
+
+// ── CATEGORIES ────────────────────────────────────────────────────────────────
+function renderCategories() {
+  const grid = document.getElementById('catGrid');
+  // All category first
+  const allDiv = document.createElement('div');
+  allDiv.className = 'cat-card active';
+  allDiv.id = 'cat-all';
+  allDiv.innerHTML = `<div class="cat-icon">🏪</div><div class="cat-name-hi">सभी</div><div class="cat-name-en">All Products</div>`;
+  allDiv.onclick = () => filterByCategory('all');
+  grid.appendChild(allDiv);
+
+  CATEGORIES.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'cat-card';
+    div.id = 'cat-' + c.id;
+    div.innerHTML = `<div class="cat-icon">${c.icon}</div><div class="cat-name-hi">${c.hi}</div><div class="cat-name-en">${c.en}</div>`;
+    div.onclick = () => filterByCategory(c.id);
+    grid.appendChild(div);
+  });
+}
+
+function filterByCategory(id) {
+  activeCategory = id;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('cat-' + id)?.classList.add('active');
+  filterProducts();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+// ── PRODUCTS ──────────────────────────────────────────────────────────────────
+function disc(mrp) { return Math.round(mrp * 0.9); }
+
+function filterProducts() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+  let list = PRODUCTS.filter(p => {
+    const matchCat = activeCategory === 'all' || p.cat === activeCategory;
+    const matchSearch = !search || p.hi.toLowerCase().includes(search) || p.en.toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+  if (sort === 'price-low') list.sort((a,b) => disc(a.mrp) - disc(b.mrp));
+  else if (sort === 'price-high') list.sort((a,b) => disc(b.mrp) - disc(a.mrp));
+  else if (sort === 'name') list.sort((a,b) => a.en.localeCompare(b.en));
+  renderProducts(list);
+}
+
+function renderProducts(list = PRODUCTS) {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = '<div class="no-results">😔 कोई उत्पाद नहीं मिला · No products found</div>';
+    return;
+  }
+  list.forEach(p => {
+    const inCart = cart.find(c => c.id === p.id);
+    const qty = inCart ? inCart.qty : 0;
+    const discPrice = disc(p.mrp);
+    const div = document.createElement('div');
+    div.className = 'prod-card';
+    div.id = 'prod-' + p.id;
+    const imgContent = p.img
+      ? `<img src="${p.img}" alt="${p.en}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="font-size:56px;display:none;align-items:center;justify-content:center;width:100%;height:100%;">${p.emoji}</span>`
+      : `<span style="font-size:56px;">${p.emoji}</span>`;
+    div.innerHTML = `
+      <div class="prod-img" style="padding:0;overflow:hidden;">
+        ${imgContent}
+        <div class="prod-badge offer">10% OFF</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name-hi">${p.hi}</div>
+        <div class="prod-name-en">${p.en} · ${p.unit}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-footer">
+          <div class="prod-price">
+            <span class="price-now">₹${discPrice}</span>
+            <span class="price-mrp">₹${p.mrp}</span>
+            <span class="price-off">10% off</span>
+          </div>
+          <button class="add-btn" id="addbtn-${p.id}" onclick="addToCart(${p.id})" ${qty > 0 ? 'style="display:none"' : ''}>+</button>
+          <div class="qty-ctrl ${qty > 0 ? 'show' : ''}" id="qtydiv-${p.id}">
+            <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+            <span class="qty-num" id="qty-${p.id}">${qty}</span>
+            <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+          </div>
+        </div>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+// ── CART LOGIC ────────────────────────────────────────────────────────────────
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({id, qty: 1}); }
+  saveCart();
+  updateProductBtn(id);
+  updateCartUI();
+  showToast(`✅ ${p.hi} टोकरी में जोड़ा गया!`);
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) { cart.splice(idx, 1); }
+  saveCart();
+  updateProductBtn(id);
+  updateCartUI();
+}
+
+function updateProductBtn(id) {
+  const item = cart.find(c => c.id === id);
+  const qty = item ? item.qty : 0;
+  const btn = document.getElementById('addbtn-' + id);
+  const div = document.getElementById('qtydiv-' + id);
+  const qnum = document.getElementById('qty-' + id);
+  if (btn && div) {
+    if (qty > 0) { btn.style.display = 'none'; div.classList.add('show'); if (qnum) qnum.textContent = qty; }
+    else { btn.style.display = 'flex'; div.classList.remove('show'); }
+  }
+}
+
+function saveCart() { localStorage.setItem('babaCart', JSON.stringify(cart)); }
+
+function updateCartUI() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItemsContainer');
+  const foot = document.getElementById('cartFoot');
+  if (!cart.length) {
+    container.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>टोकरी खाली है!<br>कुछ सामान डालें।</p></div>`;
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'block';
+  let subtotal = 0;
+  container.innerHTML = '';
+  cart.forEach(c => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    if (!p) return;
+    const lineTotal = disc(p.mrp) * c.qty;
+    subtotal += lineTotal;
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-emoji">${p.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.hi}</div>
+        <div class="cart-item-price">₹${disc(p.mrp)} × ${c.qty}</div>
+        <div class="cart-item-qty">
+          <button class="cqbtn" onclick="changeQty(${p.id},-1)">−</button>
+          <span style="font-weight:700;font-size:14px">${c.qty}</span>
+          <button class="cqbtn" onclick="changeQty(${p.id},1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-total">₹${lineTotal}</div>`;
+    container.appendChild(div);
+  });
+  const discount = Math.round(subtotal / 0.9 * 0.1); // approximate discount shown
+  const origSubtotal = Math.round(subtotal / 0.9);
+  const delivery = subtotal >= 500 ? 0 : 30;
+  const total = subtotal + delivery;
+  document.getElementById('cartSubtotal').textContent = '₹' + origSubtotal;
+  document.getElementById('cartDiscount').textContent = '-₹' + (origSubtotal - subtotal);
+  document.getElementById('deliveryAmt').textContent = delivery === 0 ? 'FREE 🎉' : '₹' + delivery;
+  document.getElementById('deliveryRow').style.color = delivery === 0 ? 'var(--green)' : '';
+  document.getElementById('cartTotal').textContent = '₹' + total;
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function clearCart() {
+  if (!confirm('टोकरी खाली करें? / Clear cart?')) return;
+  cart = [];
+  saveCart();
+  updateCartUI();
+  PRODUCTS.forEach(p => updateProductBtn(p.id));
+}
+
+function orderOnWhatsApp() {
+  if (!cart.length) { showToast('पहले कुछ सामान जोड़ें!'); return; }
+  let msg = '🙏 नमस्ते! बाबा किराना स्टोर\nमेरा ऑर्डर:\n\n';
+  let total = 0;
+  cart.forEach(c => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    if (!p) return;
+    const line = disc(p.mrp) * c.qty;
+    total += line;
+    msg += `• ${p.hi} (${p.unit}) × ${c.qty} = ₹${line}\n`;
+  });
+  const delivery = total >= 500 ? 0 : 30;
+  msg += `\n💰 कुल: ₹${total}`;
+  msg += `\n🚚 डिलीवरी: ${delivery === 0 ? 'FREE' : '₹' + delivery}`;
+  msg += `\n✅ कुल जोड़: ₹${total + delivery}`;
+  msg += '\n\n📍 पता भेजें / Please share your delivery address.';
+  window.open('https://wa.me/919631591702?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ── HERO MINI ─────────────────────────────────────────────────────────────────
+function renderHeroMini() {
+  const grid = document.getElementById('heroMiniGrid');
+  const items = PRODUCTS.slice(0, 6);
+  items.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'mini-product';
+    const miniImg = p.img ? `<img src="${p.img}" style="width:48px;height:48px;object-fit:cover;border-radius:10px;margin-bottom:6px;" onerror="this.outerHTML='<div class=\'emoji\'>${p.emoji}</div>'">` : `<div class="emoji">${p.emoji}</div>`;
+    div.innerHTML = `${miniImg}<div class="name">${p.hi}</div><div class="price">₹${disc(p.mrp)}</div>`;
+    div.onclick = () => { document.getElementById('products').scrollIntoView({behavior:'smooth'}); };
+    grid.appendChild(div);
+  });
+}
+
+// ── GALLERY ───────────────────────────────────────────────────────────────────
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  GALLERY_ITEMS.forEach(g => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.style.overflow = 'hidden';
+    div.style.padding = '0';
+    div.style.position = 'relative';
+    div.innerHTML = `<img src="${g.img}" alt="${g.label}" style="width:100%;height:100%;object-fit:cover;transition:.3s;" onerror="this.parentElement.innerHTML='<span style=\'font-size:40px;display:flex;align-items:center;justify-content:center;height:100%;\'>🛒</span>'"><div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:6px;">${g.label}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+</script>
+</body>
+</html>
